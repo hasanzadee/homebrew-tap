@@ -1,0 +1,17 @@
+name: Test
+on: [push, workflow_dispatch]
+jobs:
+  cask:
+    strategy: { matrix: { os: [macos-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p "$(brew --repository)/Library/Taps/hasanzadee"
+          cp -R . "$(brew --repository)/Library/Taps/hasanzadee/homebrew-tap"
+          brew install --cask hasanzadee/tap/convertino
+          want=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/convertino.rb)
+          ~/.local/bin/convertino --version | tee /dev/stderr | grep -F "$want"
+          brew uninstall --cask convertino
+          test ! -e ~/Applications/Convertino.app

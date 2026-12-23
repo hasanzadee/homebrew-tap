@@ -1,9 +1,9 @@
 cask "convertino" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.6.0"
-  sha256 arm:   "4d937051b891b72ac3a237b562be90fe82feb6a9972e4603212a7efe3545ba07",
-         intel: "cefd52408f8367830efaaeeccbaf52a9444757fcd4820dd8656fc5fe0ab16093"
+  version "1.7.0"
+  sha256 arm:   "ba33a69d5733b85594bfc13ac091463ba2deb960c97eaef8a41c99d646a617b5",
+         intel: "fc2bcff1f06c9c77d830ff494f9ba76c87b495612322d799b385cc0eab6bff0b"
 
   url "https://github.com/hasanzadee/convertino/releases/download/v#{version}/convertino-macos-#{arch}.zip"
   name "Convertino"
